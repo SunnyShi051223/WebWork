@@ -6,31 +6,34 @@ import java.util.Map;
 
 public interface LabEquipmentService {
 
-    List<LabEquipment> search(String equipName, String equipNo, Long roomId, Integer status);
+    /**
+     * 搜索设备实例
+     */
+    List<LabEquipment> search(String equipName, String typeCode, Long roomId, Integer status);
 
+    /**
+     * 根据ID查询设备实例
+     */
     LabEquipment getById(Long id);
 
     /**
-     * 创建单个设备
+     * 查询某个种类的所有实例
      */
-    void create(LabEquipment equipment);
+    List<LabEquipment> getByTypeId(Long typeId);
 
     /**
-     * 批量创建设备实例
-     * @param baseEquipment 基础设备信息
-     * @param count 创建数量
+     * 为某个种类批量添加实例
      */
-    void batchCreate(LabEquipment baseEquipment, int count);
+    void addInstancesForType(Long typeId, int count);
 
     /**
-     * 查询同类型的设备实例列表
+     * 更新设备实例状态
      */
-    List<LabEquipment> getByBaseNo(String baseNo);
-
-    void update(LabEquipment equipment);
-
     void updateStatus(Long id, Integer status);
 
+    /**
+     * 删除设备实例
+     */
     void delete(Long id);
 
     List<Map<String, Object>> statisticsByRoom(String startTime, String endTime);
@@ -39,3 +42,4 @@ public interface LabEquipmentService {
 
     List<Map<String, Object>> statisticsRoomUsageHours(String month);
 }
+

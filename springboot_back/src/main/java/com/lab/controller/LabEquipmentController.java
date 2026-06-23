@@ -19,88 +19,31 @@ public class LabEquipmentController {
     private LabEquipmentService equipmentService;
 
     /**
-     * 查询设备列表 - 所有登录用户可访问
+     * 查询设备实例列表 - 所有登录用户可访问
      */
     @GetMapping
     public Result<?> search(@RequestParam(required = false) String equipName,
-                            @RequestParam(required = false) String equipNo,
+                            @RequestParam(required = false) String typeCode,
                             @RequestParam(required = false) Long roomId,
                             @RequestParam(required = false) Integer status) {
-        List<LabEquipment> list = equipmentService.search(equipName, equipNo, roomId, status);
+        List<LabEquipment> list = equipmentService.search(equipName, typeCode, roomId, status);
         return Result.success(list);
     }
 
     /**
-     * 查询同类型设备实例列表 - 所有登录用户可访问
-     * 使用独立的顶层路径避免与 /{id} 冲突
-     */
-
-    /**
-     * 查询设备详情 - 所有登录用户可访问
+     * 查询设备实例详情 - 所有登录用户可访问
      */
     @GetMapping("/{id}")
     public Result<?> getById(@PathVariable Long id) {
         LabEquipment equipment = equipmentService.getById(id);
         if (equipment == null) {
-            return Result.error("设备不存在");
+            return Result.error("设备实例不存在");
         }
         return Result.success(equipment);
     }
 
     /**
-     * 新增单个设备 - 仅管理员
-     */
-    @PostMapping
-    public Result<?> create(@RequestBody LabEquipment equipment, HttpServletRequest request) {
-        if (!AuthUtil.isAdmin(request)) {
-            return Result.error(403, "无权限操作，仅管理员可新增设备");
-        }
-        equipmentService.create(equipment);
-        return Result.success("创建成功", null);
-    }
-
-    /**
-     * 批量新增设备实例 - 仅管理员
-     */
-    @PostMapping("/batch")
-    public Result<?> batchCreate(@RequestBody Map<String, Object> params, HttpServletRequest request) {
-        if (!AuthUtil.isAdmin(request)) {
-            return Result.error(403, "无权限操作，仅管理员可新增设备");
-        }
-
-        Long roomId = Long.valueOf(params.get("roomId").toString());
-        String equipName = params.get("equipName").toString();
-        String baseNo = params.get("baseNo").toString();
-        String brand = params.get("brand") != null ? params.get("brand").toString() : "";
-        String model = params.get("model") != null ? params.get("model").toString() : "";
-        int count = Integer.parseInt(params.get("count").toString());
-
-        LabEquipment baseEquipment = new LabEquipment();
-        baseEquipment.setRoomId(roomId);
-        baseEquipment.setEquipName(equipName);
-        baseEquipment.setBaseNo(baseNo);
-        baseEquipment.setBrand(brand);
-        baseEquipment.setModel(model);
-
-        equipmentService.batchCreate(baseEquipment, count);
-        return Result.success("批量创建成功，共创建 " + count + " 个设备实例", null);
-    }
-
-    /**
-     * 编辑设备 - 仅管理员
-     */
-    @PutMapping("/{id}")
-    public Result<?> update(@PathVariable Long id, @RequestBody LabEquipment equipment, HttpServletRequest request) {
-        if (!AuthUtil.isAdmin(request)) {
-            return Result.error(403, "无权限操作，仅管理员可编辑设备");
-        }
-        equipment.setId(id);
-        equipmentService.update(equipment);
-        return Result.success("更新成功", null);
-    }
-
-    /**
-     * 更新设备状态 - 仅管理员
+     * 更新设备实例状态 - 仅管理员
      */
     @PutMapping("/{id}/status")
     public Result<?> updateStatus(@PathVariable Long id, @RequestParam Integer status, HttpServletRequest request) {
@@ -112,7 +55,7 @@ public class LabEquipmentController {
     }
 
     /**
-     * 删除设备 - 仅管理员
+     * 删除设备实例 - 仅管理员
      */
     @DeleteMapping("/{id}")
     public Result<?> delete(@PathVariable Long id, HttpServletRequest request) {

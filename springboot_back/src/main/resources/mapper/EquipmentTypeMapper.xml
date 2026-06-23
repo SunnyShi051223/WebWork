@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lab.mapper.EquipmentTypeMapper">
+
+    <resultMap id="BaseResultMap" type="com.lab.entity.EquipmentType">
+        <id column="id" property="id"/>
+        <result column="room_id" property="roomId"/>
+        <result column="type_code" property="typeCode"/>
+        <result column="equip_name" property="equipName"/>
+        <result column="brand" property="brand"/>
+        <result column="model" property="model"/>
+        <result column="description" property="description"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="room_name" property="roomName"/>
+    </resultMap>
+
+    <!-- 查询实验室的所有设备种类 -->
+    <select id="findByRoom" resultMap="BaseResultMap">
+        SELECT et.id, et.room_id, et.type_code, et.equip_name, et.brand, et.model,
+               et.description, et.create_time, et.update_time, r.room_name
+        FROM equipment_type et
+        LEFT JOIN lab_room r ON et.room_id = r.id
+        WHERE et.room_id = #{roomId}
+        ORDER BY et.type_code
+    </select>
+
+    <!-- 根据ID查询设备种类 -->
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT et.id, et.room_id, et.type_code, et.equip_name, et.brand, et.model,
+               et.description, et.create_time, et.update_time, r.room_name
+        FROM equipment_type et
+        LEFT JOIN lab_room r ON et.room_id = r.id
+        WHERE et.id = #{id}
+    </select>
+
+    <!-- 根据room_id和type_code查询 -->
+    <select id="findByRoomAndCode" resultMap="BaseResultMap">
+        SELECT et.id, et.room_id, et.type_code, et.equip_name, et.brand, et.model,
+               et.description, et.create_time, et.update_time, r.room_name
+        FROM equipment_type et
+        LEFT JOIN lab_room r ON et.room_id = r.id
+        WHERE et.room_id = #{roomId} AND et.type_code = #{typeCode}
+    </select>
+
+    <!-- 查询某个实验室最新的type_code -->
+    <select id="findMaxTypeCodeByRoom" resultType="java.lang.String">
+        SELECT MAX(type_code) FROM equipment_type
+        WHERE room_id = #{roomId}
+    </select>
+
+    <!-- 插入新的设备种类 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO equipment_type (room_id, type_code, equip_name, brand, model, description)
+        VALUES (#{roomId}, #{typeCode}, #{equipName}, #{brand}, #{model}, #{description})
+    </insert>
+
+    <!-- 更新设备种类 -->
+    <update id="update">
+        UPDATE equipment_type
+        <set>
+            <if test="equipName != null">equip_name = #{equipName},</if>
+            <if test="brand != null">brand = #{brand},</if>
+            <if test="model != null">model = #{model},</if>
+            <if test="description != null">description = #{description},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除设备种类 -->
+    <delete id="deleteById">
+        DELETE FROM equipment_type WHERE id = #{id}
+    </delete>
+
+</mapper>
