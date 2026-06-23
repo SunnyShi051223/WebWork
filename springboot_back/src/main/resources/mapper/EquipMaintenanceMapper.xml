@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lab.mapper.EquipMaintenanceMapper">
+
+    <resultMap id="BaseResultMap" type="com.lab.entity.EquipMaintenance">
+        <id column="id" property="id"/>
+        <result column="equip_id" property="equipId"/>
+        <result column="reporter_id" property="reporterId"/>
+        <result column="report_time" property="reportTime"/>
+        <result column="issue_desc" property="issueDesc"/>
+        <result column="repair_desc" property="repairDesc"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="equip_name" property="equipName"/>
+        <result column="equip_no" property="equipNo"/>
+        <result column="reporter_name" property="reporterName"/>
+        <result column="room_name" property="roomName"/>
+    </resultMap>
+
+    <!-- 多表联合查询报修记录（手写SQL，联合设备表+用户表+实验室表） -->
+    <select id="searchWithDetail" resultMap="BaseResultMap">
+        SELECT m.id, m.equip_id, m.reporter_id, m.report_time, m.issue_desc,
+               m.repair_desc, m.status, m.create_time, m.update_time,
+               e.equip_name, e.equip_no, rm.room_name,
+               u.real_name AS reporter_name
+        FROM equip_maintenance m
+        LEFT JOIN lab_equipment e ON m.equip_id = e.id
+        LEFT JOIN lab_room rm ON e.room_id = rm.id
+        LEFT JOIN sys_user u ON m.reporter_id = u.id
+        <where>
+            <if test="equipId != null">
+                AND m.equip_id = #{equipId}
+            </if>
+            <if test="reporterId != null">
+                AND m.reporter_id = #{reporterId}
+            </if>
+            <if test="status != null">
+                AND m.status = #{status}
+            </if>
+        </where>
+        ORDER BY m.create_time DESC
+    </select>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT m.id, m.equip_id, m.reporter_id, m.report_time, m.issue_desc,
+               m.repair_desc, m.status, m.create_time, m.update_time,
+               e.equip_name, e.equip_no, rm.room_name,
+               u.real_name AS reporter_name
+        FROM equip_maintenance m
+        LEFT JOIN lab_equipment e ON m.equip_id = e.id
+        LEFT JOIN lab_room rm ON e.room_id = rm.id
+        LEFT JOIN sys_user u ON m.reporter_id = u.id
+        WHERE m.id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO equip_maintenance (equip_id, reporter_id, issue_desc, status)
+        VALUES (#{equipId}, #{reporterId}, #{issueDesc}, #{status})
+    </insert>
+
+    <update id="updateStatus">
+        UPDATE equip_maintenance
+        <set>
+            <if test="status != null">status = #{status},</if>
+            <if test="repairDesc != null">repair_desc = #{repairDesc},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+</mapper>

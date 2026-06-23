@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lab.mapper.LabRoomMapper">
+
+    <resultMap id="BaseResultMap" type="com.lab.entity.LabRoom">
+        <id column="id" property="id"/>
+        <result column="room_name" property="roomName"/>
+        <result column="location" property="location"/>
+        <result column="capacity" property="capacity"/>
+        <result column="manager_id" property="managerId"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="manager_name" property="managerName"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="BaseResultMap">
+        SELECT r.id, r.room_name, r.location, r.capacity, r.manager_id, r.status,
+               r.create_time, r.update_time, u.real_name AS manager_name
+        FROM lab_room r
+        LEFT JOIN sys_user u ON r.manager_id = u.id
+        ORDER BY r.id
+    </select>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT r.id, r.room_name, r.location, r.capacity, r.manager_id, r.status,
+               r.create_time, r.update_time, u.real_name AS manager_name
+        FROM lab_room r
+        LEFT JOIN sys_user u ON r.manager_id = u.id
+        WHERE r.id = #{id}
+    </select>
+
+    <select id="search" resultMap="BaseResultMap">
+        SELECT r.id, r.room_name, r.location, r.capacity, r.manager_id, r.status,
+               r.create_time, r.update_time, u.real_name AS manager_name
+        FROM lab_room r
+        LEFT JOIN sys_user u ON r.manager_id = u.id
+        <where>
+            <if test="roomName != null and roomName != ''">
+                AND r.room_name LIKE CONCAT('%', #{roomName}, '%')
+            </if>
+            <if test="status != null">
+                AND r.status = #{status}
+            </if>
+        </where>
+        ORDER BY r.id
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO lab_room (room_name, location, capacity, manager_id, status)
+        VALUES (#{roomName}, #{location}, #{capacity}, #{managerId}, #{status})
+    </insert>
+
+    <update id="update">
+        UPDATE lab_room
+        <set>
+            <if test="roomName != null">room_name = #{roomName},</if>
+            <if test="location != null">location = #{location},</if>
+            <if test="capacity != null">capacity = #{capacity},</if>
+            <if test="managerId != null">manager_id = #{managerId},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM lab_room WHERE id = #{id}
+    </delete>
+
+</mapper>

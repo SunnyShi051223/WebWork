@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.lab.mapper.LabEquipmentMapper">
+
+    <resultMap id="BaseResultMap" type="com.lab.entity.LabEquipment">
+        <id column="id" property="id"/>
+        <result column="room_id" property="roomId"/>
+        <result column="equip_name" property="equipName"/>
+        <result column="equip_no" property="equipNo"/>
+        <result column="base_no" property="baseNo"/>
+        <result column="instance_no" property="instanceNo"/>
+        <result column="brand" property="brand"/>
+        <result column="model" property="model"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="room_name" property="roomName"/>
+        <result column="location" property="location"/>
+    </resultMap>
+
+    <!-- 多表联合查询设备列表（手写SQL，联合设备表+实验室表） -->
+    <select id="searchWithRoom" resultMap="BaseResultMap">
+        SELECT e.id, e.room_id, e.equip_name, e.equip_no, e.base_no, e.instance_no,
+               e.brand, e.model, e.status, e.create_time, e.update_time,
+               r.room_name, r.location
+        FROM lab_equipment e
+        LEFT JOIN lab_room r ON e.room_id = r.id
+        <where>
+            <if test="equipName != null and equipName != ''">
+                AND e.equip_name LIKE CONCAT('%', #{equipName}, '%')
+            </if>
+            <if test="equipNo != null and equipNo != ''">
+                AND (e.equip_no LIKE CONCAT('%', #{equipNo}, '%') OR e.base_no LIKE CONCAT('%', #{equipNo}, '%'))
+            </if>
+            <if test="roomId != null">
+                AND e.room_id = #{roomId}
+            </if>
+            <if test="status != null">
+                AND e.status = #{status}
+            </if>
+        </where>
+        ORDER BY e.base_no, e.instance_no
+    </select>
+
+    <select id="findById" resultMap="BaseResultMap">
+        SELECT e.id, e.room_id, e.equip_name, e.equip_no, e.base_no, e.instance_no,
+               e.brand, e.model, e.status, e.create_time, e.update_time,
+               r.room_name, r.location
+        FROM lab_equipment e
+        LEFT JOIN lab_room r ON e.room_id = r.id
+        WHERE e.id = #{id}
+    </select>
+
+    <select id="findByEquipNo" resultMap="BaseResultMap">
+        SELECT e.id, e.room_id, e.equip_name, e.equip_no, e.base_no, e.instance_no,
+               e.brand, e.model, e.status, e.create_time, e.update_time,
+               r.room_name, r.location
+        FROM lab_equipment e
+        LEFT JOIN lab_room r ON e.room_id = r.id
+        WHERE e.equip_no = #{equipNo}
+    </select>
+
+    <!-- 查询同基础编号的设备列表 -->
+    <select id="findByBaseNo" resultMap="BaseResultMap">
+        SELECT e.id, e.room_id, e.equip_name, e.equip_no, e.base_no, e.instance_no,
+               e.brand, e.model, e.status, e.create_time, e.update_time,
+               r.room_name, r.location
+        FROM lab_equipment e
+        LEFT JOIN lab_room r ON e.room_id = r.id
+        WHERE e.base_no = #{baseNo}
+        ORDER BY e.instance_no
+    </select>
+
+    <!-- 查询同基础编号的最大实例序号 -->
+    <select id="findMaxInstanceNo" resultType="java.lang.Integer">
+        SELECT COALESCE(MAX(instance_no), 0)
+        FROM lab_equipment
+        WHERE base_no = #{baseNo}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO lab_equipment (room_id, equip_name, equip_no, base_no, instance_no, brand, model, status)
+        VALUES (#{roomId}, #{equipName}, #{equipNo}, #{baseNo}, #{instanceNo}, #{brand}, #{model}, #{status})
+    </insert>
+
+    <!-- 批量插入设备实例 -->
+    <insert id="batchInsert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO lab_equipment (room_id, equip_name, equip_no, base_no, instance_no, brand, model, status)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.roomId}, #{item.equipName}, #{item.equipNo}, #{item.baseNo}, #{item.instanceNo}, #{item.brand}, #{item.model}, #{item.status})
+        </foreach>
+    </insert>
+
+    <update id="update">
+        UPDATE lab_equipment
+        <set>
+            <if test="roomId != null">room_id = #{roomId},</if>
+            <if test="equipName != null">equip_name = #{equipName},</if>
+            <if test="equipNo != null">equip_no = #{equipNo},</if>
+            <if test="baseNo != null">base_no = #{baseNo},</if>
+            <if test="instanceNo != null">instance_no = #{instanceNo},</if>
+            <if test="brand != null">brand = #{brand},</if>
+            <if test="model != null">model = #{model},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE lab_equipment SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM lab_equipment WHERE id = #{id}
+    </delete>
+
+    <!-- 统计各实验室设备使用率（手写SQL聚合统计：GROUP BY + COUNT） -->
+    <select id="statisticsByRoom" resultType="java.util.Map">
+        SELECT
+            r.id AS room_id,
+            r.room_name,
+            COUNT(DISTINCT e.id) AS total_equipment,
+            SUM(CASE WHEN e.status = 0 THEN 1 ELSE 0 END) AS available_count,
+            SUM(CASE WHEN e.status = 1 THEN 1 ELSE 0 END) AS occupied_count,
+            SUM(CASE WHEN e.status = 2 THEN 1 ELSE 0 END) AS repairing_count,
+            SUM(CASE WHEN e.status = 3 THEN 1 ELSE 0 END) AS scrapped_count
+        FROM lab_room r
+        LEFT JOIN lab_equipment e ON r.id = e.room_id
+        GROUP BY r.id, r.room_name
+        ORDER BY r.id
+    </select>
+
+    <!-- 统计各设备月度使用时长（手写SQL聚合统计：GROUP BY + SUM时间差） -->
+    <select id="statisticsUsageHours" resultType="java.util.Map">
+        SELECT
+            e.id AS equip_id,
+            e.equip_name,
+            e.equip_no,
+            r.room_name,
+            COUNT(res.id) AS reservation_count,
+            COALESCE(SUM(
+                TIMESTAMPDIFF(HOUR, res.start_time, res.end_time)
+            ), 0) AS total_hours
+        FROM lab_equipment e
+        LEFT JOIN lab_room r ON e.room_id = r.id
+        LEFT JOIN equip_reservation res ON e.id = res.equip_id
+            AND res.status IN (1, 3)
+            AND DATE_FORMAT(res.start_time, '%Y-%m') = #{month}
+        GROUP BY e.id, e.equip_name, e.equip_no, r.room_name
+        ORDER BY total_hours DESC
+    </select>
+
+    <!-- 统计各实验室月度使用时长汇总（手写SQL聚合统计） -->
+    <select id="statisticsRoomUsageHours" resultType="java.util.Map">
+        SELECT
+            r.id AS room_id,
+            r.room_name,
+            COUNT(DISTINCT e.id) AS equipment_count,
+            COUNT(res.id) AS reservation_count,
+            COALESCE(SUM(
+                TIMESTAMPDIFF(HOUR, res.start_time, res.end_time)
+            ), 0) AS total_hours
+        FROM lab_room r
+        LEFT JOIN lab_equipment e ON r.id = e.room_id
+        LEFT JOIN equip_reservation res ON e.id = res.equip_id
+            AND res.status IN (1, 3)
+            AND DATE_FORMAT(res.start_time, '%Y-%m') = #{month}
+        GROUP BY r.id, r.room_name
+        ORDER BY total_hours DESC
+    </select>
+
+</mapper>
