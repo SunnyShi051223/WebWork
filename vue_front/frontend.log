@@ -4,3 +4,7 @@
   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
   [32m➜[39m  [1mNetwork[22m: [36mhttp://10.79.23.111:[1m5173[22m/[39m
   [32m➜[39m  [1mNetwork[22m: [36mhttp://172.19.16.1:[1m5173[22m/[39m
+[2m20:14:17[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/Dashboard.vue, /src/views/equipment/EquipmentList.vue, /src/views/reservation/MyReservations.vue, /src/views/maintenance/MaintenanceList.vue, /src/views/statistics/Statistics.vue[22m
+[2m20:14:43[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/equipment/EquipmentList.vue[22m
+[2m20:15:44[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/Dashboard.vue, /src/views/equipment/EquipmentList.vue, /src/views/reservation/MyReservations.vue, /src/views/maintenance/MaintenanceList.vue, /src/views/statistics/Statistics.vue[22m
+[2m20:18:45[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/views/equipment/EquipmentList.vue[22m

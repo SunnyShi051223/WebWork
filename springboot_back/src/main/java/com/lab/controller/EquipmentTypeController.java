@@ -46,8 +46,13 @@ public class EquipmentTypeController {
         if (!AuthUtil.isAdmin(request)) {
             return Result.error(403, "无权限操作，仅管理员可创建设备种类");
         }
-        equipmentTypeService.create(equipmentType);
-        return Result.success("创建成功", equipmentType);
+        try {
+            equipmentTypeService.create(equipmentType);
+            return Result.success("创建成功", equipmentType);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("创建失败: " + e.getMessage());
+        }
     }
 
     /**

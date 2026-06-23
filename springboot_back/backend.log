@@ -1403,3 +1403,1571 @@ Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSq
 Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b34ec2a]
 Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b34ec2a]
 Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2b34ec2a]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@505e0662]
+JDBC Connection [HikariProxyConnection@332813565 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will be managed by Spring
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time FROM equip_reservation r WHERE r.status = 1 AND r.checkin_time IS NULL AND r.start_time < ?
+==> Parameters: 2026-06-23T20:14:20.567349400(LocalDateTime)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@505e0662]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@505e0662] from current transaction
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time FROM equip_reservation r WHERE r.status = 1 AND r.checkin_time IS NOT NULL AND r.end_time < ?
+==> Parameters: 2026-06-23T20:14:20.567349400(LocalDateTime)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@505e0662]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@505e0662] from current transaction
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time FROM equip_reservation r WHERE r.status = 0 AND r.start_time < ?
+==> Parameters: 2026-06-23T20:14:20.567349400(LocalDateTime)
+<==      Total: 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@505e0662]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@505e0662]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@505e0662]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@505e0662]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4fcfc5da] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1989455969 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.room_name, r.location, r.capacity, r.manager_id, r.status, r.create_time, r.update_time, u.real_name AS manager_name FROM lab_room r LEFT JOIN sys_user u ON r.manager_id = u.id ORDER BY r.id
+==> Parameters: 
+<==    Columns: id, room_name, location, capacity, manager_id, status, create_time, update_time, manager_name
+<==        Row: 1, 电子电路实验室, 理工楼A栋301, 40, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 2, 计算机网络实验室, 理工楼A栋302, 50, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 3, 嵌入式系统实验室, 理工楼B栋201, 35, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 4, 物联网创新实验室, 理工楼B栋202, 30, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 5, Test Lab, Test Location, 20, null, 1, 2026-06-16 21:56:28, 2026-06-16 21:56:28, null
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4fcfc5da]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18ac01e3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1980592466 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.room_name, r.location, r.capacity, r.manager_id, r.status, r.create_time, r.update_time, u.real_name AS manager_name FROM lab_room r LEFT JOIN sys_user u ON r.manager_id = u.id ORDER BY r.id
+==> Parameters: 
+<==    Columns: id, room_name, location, capacity, manager_id, status, create_time, update_time, manager_name
+<==        Row: 1, 电子电路实验室, 理工楼A栋301, 40, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 2, 计算机网络实验室, 理工楼A栋302, 50, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 3, 嵌入式系统实验室, 理工楼B栋201, 35, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 4, 物联网创新实验室, 理工楼B栋202, 30, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 5, Test Lab, Test Location, 20, null, 1, 2026-06-16 21:56:28, 2026-06-16 21:56:28, null
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@18ac01e3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6006d559] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@618090235 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.room_name, r.location, r.capacity, r.manager_id, r.status, r.create_time, r.update_time, u.real_name AS manager_name FROM lab_room r LEFT JOIN sys_user u ON r.manager_id = u.id ORDER BY r.id
+==> Parameters: 
+<==    Columns: id, room_name, location, capacity, manager_id, status, create_time, update_time, manager_name
+<==        Row: 1, 电子电路实验室, 理工楼A栋301, 40, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 2, 计算机网络实验室, 理工楼A栋302, 50, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 3, 嵌入式系统实验室, 理工楼B栋201, 35, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 4, 物联网创新实验室, 理工楼B栋202, 30, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 5, Test Lab, Test Location, 20, null, 1, 2026-06-16 21:56:28, 2026-06-16 21:56:28, null
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6006d559]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a3ea9e5] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1745283080 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time, u.username, u.real_name, e.equip_name, e.equip_no, rm.room_name FROM equip_reservation r LEFT JOIN sys_user u ON r.user_id = u.id LEFT JOIN lab_equipment e ON r.equip_id = e.id LEFT JOIN lab_room rm ON e.room_id = rm.id ORDER BY r.create_time DESC
+==> Parameters: 
+<==    Columns: id, user_id, equip_id, start_time, end_time, purpose, status, checkin_time, create_time, update_time, username, real_name, equip_name, equip_no, room_name
+<==        Row: 17, 1, 8, 2026-07-05 09:00:00, 2026-07-05 11:00:00, real test, 1, 2026-06-23 20:06:31, 2026-06-16 23:33:32, 2026-06-23 20:06:31, admin, 系统管理员, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 15, 4, 7, 2026-07-01 09:00:00, 2026-07-01 11:00:00, test1, 1, 2026-06-23 19:56:23, 2026-06-16 23:00:11, 2026-06-23 19:56:22, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 16, 4, 7, 2026-07-01 11:00:00, 2026-07-01 13:00:00, no conflict, 2, null, 2026-06-16 23:00:11, 2026-06-16 23:34:13, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 13, 4, 7, 2026-06-30 14:00:00, 2026-06-30 16:00:00, test reservation, 2, null, 2026-06-16 21:57:42, 2026-06-16 21:59:30, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 14, 4, 7, 2026-06-30 18:00:00, 2026-06-30 20:00:00, valid reservation, 2, null, 2026-06-16 21:57:42, 2026-06-23 19:56:26, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 12, 4, 2, 2026-06-28 09:00:00, 2026-06-28 11:00:00, test, 1, 2026-06-16 21:59:30, 2026-06-16 21:54:34, 2026-06-16 21:59:29, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 1, 4, 1, 2026-06-25 09:00:00, 2026-06-25 11:00:00, 电路实验课设计, 1, 2026-06-23 19:56:25, 2026-06-16 21:27:31, 2026-06-23 19:56:24, student01, 王同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 2, 5, 7, 2026-06-25 14:00:00, 2026-06-25 17:00:00, 嵌入式课程作业调试, 2, null, 2026-06-16 21:27:31, 2026-06-23 20:06:26, student02, 赵同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 3, 6, 10, 2026-06-26 09:00:00, 2026-06-26 12:00:00, 物联网项目开发, 1, null, 2026-06-16 21:27:31, 2026-06-23 16:40:21, student03, 刘同学, 树莓派, EQ-2024-010, 物联网创新实验室
+<==        Row: 4, 4, 4, 2026-06-24 14:00:00, 2026-06-24 17:00:00, 深度学习模型训练, 1, 2026-06-23 19:56:28, 2026-06-16 21:27:31, 2026-06-23 19:56:27, student01, 王同学, 高性能工作站, EQ-2024-004, 计算机网络实验室
+<==        Row: 5, 5, 5, 2026-06-24 09:00:00, 2026-06-24 12:00:00, 网络实验, 1, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 交换机, EQ-2024-005, 计算机网络实验室
+<==        Row: 6, 6, 1, 2026-06-16 09:00:00, 2026-06-16 11:00:00, 示波器使用练习, 3, 2026-06-16 09:05:00, 2026-06-16 21:27:31, 2026-06-16 21:42:45, student03, 刘同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 7, 4, 2, 2026-06-10 09:00:00, 2026-06-10 11:00:00, 信号发生器实验, 3, 2026-06-10 09:02:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 8, 5, 8, 2026-06-11 14:00:00, 2026-06-11 17:00:00, FPGA开发板调试, 3, 2026-06-11 14:05:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 9, 6, 9, 2026-06-12 09:00:00, 2026-06-12 12:00:00, 传感器数据采集, 3, 2026-06-12 09:10:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student03, 刘同学, 传感器套件, EQ-2024-009, 物联网创新实验室
+<==        Row: 10, 4, 6, 2026-06-13 14:00:00, 2026-06-13 17:00:00, 路由器配置实验, 2, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 路由器, EQ-2024-006, 计算机网络实验室
+<==        Row: 11, 5, 3, 2026-06-14 09:00:00, 2026-06-14 11:00:00, 电源测试, 4, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 直流稳压电源, EQ-2024-003, 电子电路实验室
+<==      Total: 17
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6a3ea9e5]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@24dae9ff] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2039493269 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.room_name, r.location, r.capacity, r.manager_id, r.status, r.create_time, r.update_time, u.real_name AS manager_name FROM lab_room r LEFT JOIN sys_user u ON r.manager_id = u.id ORDER BY r.id
+==> Parameters: 
+<==    Columns: id, room_name, location, capacity, manager_id, status, create_time, update_time, manager_name
+<==        Row: 1, 电子电路实验室, 理工楼A栋301, 40, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 2, 计算机网络实验室, 理工楼A栋302, 50, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 3, 嵌入式系统实验室, 理工楼B栋201, 35, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 4, 物联网创新实验室, 理工楼B栋202, 30, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 5, Test Lab, Test Location, 20, null, 1, 2026-06-16 21:56:28, 2026-06-16 21:56:28, null
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@24dae9ff]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40d52697] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@462549132 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time, u.username, u.real_name, e.equip_name, e.equip_no, rm.room_name FROM equip_reservation r LEFT JOIN sys_user u ON r.user_id = u.id LEFT JOIN lab_equipment e ON r.equip_id = e.id LEFT JOIN lab_room rm ON e.room_id = rm.id ORDER BY r.create_time DESC
+==> Parameters: 
+<==    Columns: id, user_id, equip_id, start_time, end_time, purpose, status, checkin_time, create_time, update_time, username, real_name, equip_name, equip_no, room_name
+<==        Row: 17, 1, 8, 2026-07-05 09:00:00, 2026-07-05 11:00:00, real test, 1, 2026-06-23 20:06:31, 2026-06-16 23:33:32, 2026-06-23 20:06:31, admin, 系统管理员, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 15, 4, 7, 2026-07-01 09:00:00, 2026-07-01 11:00:00, test1, 1, 2026-06-23 19:56:23, 2026-06-16 23:00:11, 2026-06-23 19:56:22, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 16, 4, 7, 2026-07-01 11:00:00, 2026-07-01 13:00:00, no conflict, 2, null, 2026-06-16 23:00:11, 2026-06-16 23:34:13, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 13, 4, 7, 2026-06-30 14:00:00, 2026-06-30 16:00:00, test reservation, 2, null, 2026-06-16 21:57:42, 2026-06-16 21:59:30, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 14, 4, 7, 2026-06-30 18:00:00, 2026-06-30 20:00:00, valid reservation, 2, null, 2026-06-16 21:57:42, 2026-06-23 19:56:26, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 12, 4, 2, 2026-06-28 09:00:00, 2026-06-28 11:00:00, test, 1, 2026-06-16 21:59:30, 2026-06-16 21:54:34, 2026-06-16 21:59:29, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 1, 4, 1, 2026-06-25 09:00:00, 2026-06-25 11:00:00, 电路实验课设计, 1, 2026-06-23 19:56:25, 2026-06-16 21:27:31, 2026-06-23 19:56:24, student01, 王同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 2, 5, 7, 2026-06-25 14:00:00, 2026-06-25 17:00:00, 嵌入式课程作业调试, 2, null, 2026-06-16 21:27:31, 2026-06-23 20:06:26, student02, 赵同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 3, 6, 10, 2026-06-26 09:00:00, 2026-06-26 12:00:00, 物联网项目开发, 1, null, 2026-06-16 21:27:31, 2026-06-23 16:40:21, student03, 刘同学, 树莓派, EQ-2024-010, 物联网创新实验室
+<==        Row: 4, 4, 4, 2026-06-24 14:00:00, 2026-06-24 17:00:00, 深度学习模型训练, 1, 2026-06-23 19:56:28, 2026-06-16 21:27:31, 2026-06-23 19:56:27, student01, 王同学, 高性能工作站, EQ-2024-004, 计算机网络实验室
+<==        Row: 5, 5, 5, 2026-06-24 09:00:00, 2026-06-24 12:00:00, 网络实验, 1, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 交换机, EQ-2024-005, 计算机网络实验室
+<==        Row: 6, 6, 1, 2026-06-16 09:00:00, 2026-06-16 11:00:00, 示波器使用练习, 3, 2026-06-16 09:05:00, 2026-06-16 21:27:31, 2026-06-16 21:42:45, student03, 刘同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 7, 4, 2, 2026-06-10 09:00:00, 2026-06-10 11:00:00, 信号发生器实验, 3, 2026-06-10 09:02:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 8, 5, 8, 2026-06-11 14:00:00, 2026-06-11 17:00:00, FPGA开发板调试, 3, 2026-06-11 14:05:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 9, 6, 9, 2026-06-12 09:00:00, 2026-06-12 12:00:00, 传感器数据采集, 3, 2026-06-12 09:10:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student03, 刘同学, 传感器套件, EQ-2024-009, 物联网创新实验室
+<==        Row: 10, 4, 6, 2026-06-13 14:00:00, 2026-06-13 17:00:00, 路由器配置实验, 2, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 路由器, EQ-2024-006, 计算机网络实验室
+<==        Row: 11, 5, 3, 2026-06-14 09:00:00, 2026-06-14 11:00:00, 电源测试, 4, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 直流稳压电源, EQ-2024-003, 电子电路实验室
+<==      Total: 17
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@40d52697]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d00e9ab] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@978425204 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time, e.equip_name, e.equip_no, rm.room_name FROM equip_reservation r LEFT JOIN lab_equipment e ON r.equip_id = e.id LEFT JOIN lab_room rm ON e.room_id = rm.id WHERE r.user_id = ? ORDER BY r.create_time DESC
+==> Parameters: 1(Long)
+<==    Columns: id, user_id, equip_id, start_time, end_time, purpose, status, checkin_time, create_time, update_time, equip_name, equip_no, room_name
+<==        Row: 17, 1, 8, 2026-07-05 09:00:00, 2026-07-05 11:00:00, real test, 1, 2026-06-23 20:06:31, 2026-06-16 23:33:32, 2026-06-23 20:06:31, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@d00e9ab]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3150d8f8] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@162947480 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT e.id, e.room_id, e.equip_name, e.equip_no, e.base_no, e.instance_no, e.brand, e.model, e.status, e.create_time, e.update_time, r.room_name, r.location FROM lab_equipment e LEFT JOIN lab_room r ON e.room_id = r.id WHERE e.status = ? ORDER BY e.base_no, e.instance_no
+==> Parameters: 0(Integer)
+<==    Columns: id, room_id, equip_name, equip_no, base_no, instance_no, brand, model, status, create_time, update_time, room_name, location
+<==        Row: 4, 2, 高性能工作站, EQ-2024-004, EQ-2024-004, 1, 戴尔, Precision 5820, 0, 2026-06-16 21:27:31, 2026-06-23 19:57:04, 计算机网络实验室, 理工楼A栋302
+<==        Row: 5, 2, 交换机, EQ-2024-005, EQ-2024-005, 1, 华为, S5720-52X, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 计算机网络实验室, 理工楼A栋302
+<==        Row: 6, 2, 路由器, EQ-2024-006, EQ-2024-006, 1, 华为, AR2240, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 计算机网络实验室, 理工楼A栋302
+<==        Row: 7, 3, ARM开发板, EQ-2024-007, EQ-2024-007, 1, 正点原子, STM32F407, 0, 2026-06-16 21:27:31, 2026-06-23 19:57:18, 嵌入式系统实验室, 理工楼B栋201
+<==        Row: 9, 4, 传感器套件, EQ-2024-009, EQ-2024-009, 1, 自制, IoT-Kit-V3, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 物联网创新实验室, 理工楼B栋202
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3150d8f8]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@67b3de19] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@977845002 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT m.id, m.equip_id, m.reporter_id, m.report_time, m.issue_desc, m.repair_desc, m.status, m.create_time, m.update_time, e.equip_name, e.equip_no, rm.room_name, u.real_name AS reporter_name FROM equip_maintenance m LEFT JOIN lab_equipment e ON m.equip_id = e.id LEFT JOIN lab_room rm ON e.room_id = rm.id LEFT JOIN sys_user u ON m.reporter_id = u.id ORDER BY m.create_time DESC
+==> Parameters: 
+<==    Columns: id, equip_id, reporter_id, report_time, issue_desc, repair_desc, status, create_time, update_time, equip_name, equip_no, room_name, reporter_name
+<==        Row: 11, 4, 2, 2026-06-23 16:41:02, 123, null, 0, 2026-06-23 16:41:02, 2026-06-23 16:41:02, 高性能工作站, EQ-2024-004, 计算机网络实验室, 张教授
+<==        Row: 10, 2, 2, 2026-06-23 16:40:32, 123, null, 0, 2026-06-23 16:40:32, 2026-06-23 16:40:32, 函数信号发生器, EQ-2024-002, 电子电路实验室, 张教授
+<==        Row: 9, 3, 1, 2026-06-16 23:34:13, test linkage, null, 0, 2026-06-16 23:34:13, 2026-06-16 23:34:13, 直流稳压电源, EQ-2024-003, 电子电路实验室, 系统管理员
+<==        Row: 8, 1, 1, 2026-06-16 23:01:10, test maintenance, fixed, 2, 2026-06-16 23:01:10, 2026-06-16 23:01:10, 数字示波器, EQ-2024-001, 电子电路实验室, 系统管理员
+<==        Row: 7, 1, 4, 2026-06-16 21:58:50, test issue report, null, 0, 2026-06-16 21:58:50, 2026-06-16 21:58:50, 数字示波器, EQ-2024-001, 电子电路实验室, 王同学
+<==        Row: 6, 3, 4, 2026-06-16 21:52:14, 让rEFW, fixed, 2, 2026-06-16 21:52:14, 2026-06-16 21:58:51, 直流稳压电源, EQ-2024-003, 电子电路实验室, 王同学
+<==        Row: 1, 3, 4, 2026-06-15 10:30:00, 电源输出电压不稳定，波动超过±0.5V, 12313, 1, 2026-06-16 21:27:31, 2026-06-23 19:57:22, 直流稳压电源, EQ-2024-003, 电子电路实验室, 王同学
+<==        Row: 2, 6, 5, 2026-06-16 09:00:00, 路由器无法正常启动，指示灯异常, null, 0, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 路由器, EQ-2024-006, 计算机网络实验室, 赵同学
+<==        Row: 3, 7, 6, 2026-06-14 14:00:00, ARM开发板USB接口松动，无法连接电脑, , 2, 2026-06-16 21:27:31, 2026-06-23 19:57:18, ARM开发板, EQ-2024-007, 嵌入式系统实验室, 刘同学
+<==        Row: 4, 8, 5, 2026-06-10 14:00:00, FPGA下载器无法识别，JTAG连接失败, 更换下载线缆后恢复正常, 2, 2026-06-16 21:27:31, 2026-06-16 21:27:31, FPGA开发板, EQ-2024-008, 嵌入式系统实验室, 赵同学
+<==        Row: 5, 4, 4, 2026-06-08 10:00:00, 工作站运行缓慢，频繁卡顿, 清理灰尘并增加内存后恢复正常, 2, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 高性能工作站, EQ-2024-004, 计算机网络实验室, 王同学
+<==      Total: 11
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@67b3de19]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@49831ccc] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1959087183 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT e.id, e.room_id, e.equip_name, e.equip_no, e.base_no, e.instance_no, e.brand, e.model, e.status, e.create_time, e.update_time, r.room_name, r.location FROM lab_equipment e LEFT JOIN lab_room r ON e.room_id = r.id ORDER BY e.base_no, e.instance_no
+==> Parameters: 
+<==    Columns: id, room_id, equip_name, equip_no, base_no, instance_no, brand, model, status, create_time, update_time, room_name, location
+<==        Row: 1, 1, 数字示波器, EQ-2024-001, EQ-2024-001, 1, 泰克, TBS1104, 1, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 电子电路实验室, 理工楼A栋301
+<==        Row: 2, 1, 函数信号发生器, EQ-2024-002, EQ-2024-002, 1, 鼎阳, SDG1032X, 2, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 电子电路实验室, 理工楼A栋301
+<==        Row: 3, 1, 直流稳压电源, EQ-2024-003, EQ-2024-003, 1, 固纬, GPD-3303S, 2, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 电子电路实验室, 理工楼A栋301
+<==        Row: 4, 2, 高性能工作站, EQ-2024-004, EQ-2024-004, 1, 戴尔, Precision 5820, 0, 2026-06-16 21:27:31, 2026-06-23 19:57:04, 计算机网络实验室, 理工楼A栋302
+<==        Row: 5, 2, 交换机, EQ-2024-005, EQ-2024-005, 1, 华为, S5720-52X, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 计算机网络实验室, 理工楼A栋302
+<==        Row: 6, 2, 路由器, EQ-2024-006, EQ-2024-006, 1, 华为, AR2240, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 计算机网络实验室, 理工楼A栋302
+<==        Row: 7, 3, ARM开发板, EQ-2024-007, EQ-2024-007, 1, 正点原子, STM32F407, 0, 2026-06-16 21:27:31, 2026-06-23 19:57:18, 嵌入式系统实验室, 理工楼B栋201
+<==        Row: 8, 3, FPGA开发板, EQ-2024-008, EQ-2024-008, 1, Xilinx, Artix-7, 1, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 嵌入式系统实验室, 理工楼B栋201
+<==        Row: 9, 4, 传感器套件, EQ-2024-009, EQ-2024-009, 1, 自制, IoT-Kit-V3, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 物联网创新实验室, 理工楼B栋202
+<==        Row: 10, 4, 树莓派, EQ-2024-010, EQ-2024-010, 1, Raspberry, 4B-8G, 1, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 物联网创新实验室, 理工楼B栋202
+<==        Row: 11, 1, Test Equip, EQ-TEST-001, EQ-TEST-001, 1, Test, T1, 2, 2026-06-16 21:56:53, 2026-06-23 16:44:43, 电子电路实验室, 理工楼A栋301
+<==      Total: 11
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@49831ccc]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@582ae7d] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@877812226 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT r.id AS room_id, r.room_name, COUNT(DISTINCT e.id) AS total_equipment, SUM(CASE WHEN e.status = 0 THEN 1 ELSE 0 END) AS available_count, SUM(CASE WHEN e.status = 1 THEN 1 ELSE 0 END) AS occupied_count, SUM(CASE WHEN e.status = 2 THEN 1 ELSE 0 END) AS repairing_count, SUM(CASE WHEN e.status = 3 THEN 1 ELSE 0 END) AS scrapped_count FROM lab_room r LEFT JOIN lab_equipment e ON r.id = e.room_id GROUP BY r.id, r.room_name ORDER BY r.id
+==> Parameters: 
+<==    Columns: room_id, room_name, total_equipment, available_count, occupied_count, repairing_count, scrapped_count
+<==        Row: 1, 电子电路实验室, 4, 0, 1, 3, 0
+<==        Row: 2, 计算机网络实验室, 3, 3, 0, 0, 0
+<==        Row: 3, 嵌入式系统实验室, 2, 1, 1, 0, 0
+<==        Row: 4, 物联网创新实验室, 2, 1, 1, 0, 0
+<==        Row: 5, Test Lab, 0, 0, 0, 0, 0
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@582ae7d]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5ed6cbf0] was not registered for synchronization because synchronization is not active
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5902f7ee] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@259542410 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT r.id AS room_id, r.room_name, COUNT(DISTINCT e.id) AS equipment_count, COUNT(res.id) AS reservation_count, COALESCE(SUM( TIMESTAMPDIFF(HOUR, res.start_time, res.end_time) ), 0) AS total_hours FROM lab_room r LEFT JOIN lab_equipment e ON r.id = e.room_id LEFT JOIN equip_reservation res ON e.id = res.equip_id AND res.status IN (1, 3) AND DATE_FORMAT(res.start_time, '%Y-%m') = ? GROUP BY r.id, r.room_name ORDER BY total_hours DESC
+JDBC Connection [HikariProxyConnection@646802128 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT e.id AS equip_id, e.equip_name, e.equip_no, r.room_name, COUNT(res.id) AS reservation_count, COALESCE(SUM( TIMESTAMPDIFF(HOUR, res.start_time, res.end_time) ), 0) AS total_hours FROM lab_equipment e LEFT JOIN lab_room r ON e.room_id = r.id LEFT JOIN equip_reservation res ON e.id = res.equip_id AND res.status IN (1, 3) AND DATE_FORMAT(res.start_time, '%Y-%m') = ? GROUP BY e.id, e.equip_name, e.equip_no, r.room_name ORDER BY total_hours DESC
+==> Parameters: 2026-06(String)
+==> Parameters: 2026-06(String)
+<==    Columns: room_id, room_name, equipment_count, reservation_count, total_hours
+<==        Row: 1, 电子电路实验室, 4, 4, 8
+<==    Columns: equip_id, equip_name, equip_no, room_name, reservation_count, total_hours
+<==        Row: 1, 数字示波器, EQ-2024-001, 电子电路实验室, 2, 4
+<==        Row: 2, 计算机网络实验室, 3, 2, 6
+<==        Row: 2, 函数信号发生器, EQ-2024-002, 电子电路实验室, 2, 4
+<==        Row: 4, 物联网创新实验室, 2, 2, 6
+<==        Row: 4, 高性能工作站, EQ-2024-004, 计算机网络实验室, 1, 3
+<==        Row: 3, 嵌入式系统实验室, 2, 1, 3
+<==        Row: 5, 交换机, EQ-2024-005, 计算机网络实验室, 1, 3
+<==        Row: 5, Test Lab, 0, 0, 0
+<==        Row: 8, FPGA开发板, EQ-2024-008, 嵌入式系统实验室, 1, 3
+<==      Total: 5
+<==        Row: 9, 传感器套件, EQ-2024-009, 物联网创新实验室, 1, 3
+<==        Row: 10, 树莓派, EQ-2024-010, 物联网创新实验室, 1, 3
+<==        Row: 3, 直流稳压电源, EQ-2024-003, 电子电路实验室, 0, 0
+<==        Row: 6, 路由器, EQ-2024-006, 计算机网络实验室, 0, 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5902f7ee]
+<==        Row: 7, ARM开发板, EQ-2024-007, 嵌入式系统实验室, 0, 0
+<==        Row: 11, Test Equip, EQ-TEST-001, 电子电路实验室, 0, 0
+<==      Total: 11
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5ed6cbf0]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@bca9690] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@346322829 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time, u.username, u.real_name, e.equip_name, e.equip_no, rm.room_name FROM equip_reservation r LEFT JOIN sys_user u ON r.user_id = u.id LEFT JOIN lab_equipment e ON r.equip_id = e.id LEFT JOIN lab_room rm ON e.room_id = rm.id ORDER BY r.create_time DESC
+==> Parameters: 
+<==    Columns: id, user_id, equip_id, start_time, end_time, purpose, status, checkin_time, create_time, update_time, username, real_name, equip_name, equip_no, room_name
+<==        Row: 17, 1, 8, 2026-07-05 09:00:00, 2026-07-05 11:00:00, real test, 1, 2026-06-23 20:06:31, 2026-06-16 23:33:32, 2026-06-23 20:06:31, admin, 系统管理员, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 15, 4, 7, 2026-07-01 09:00:00, 2026-07-01 11:00:00, test1, 1, 2026-06-23 19:56:23, 2026-06-16 23:00:11, 2026-06-23 19:56:22, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 16, 4, 7, 2026-07-01 11:00:00, 2026-07-01 13:00:00, no conflict, 2, null, 2026-06-16 23:00:11, 2026-06-16 23:34:13, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 13, 4, 7, 2026-06-30 14:00:00, 2026-06-30 16:00:00, test reservation, 2, null, 2026-06-16 21:57:42, 2026-06-16 21:59:30, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 14, 4, 7, 2026-06-30 18:00:00, 2026-06-30 20:00:00, valid reservation, 2, null, 2026-06-16 21:57:42, 2026-06-23 19:56:26, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 12, 4, 2, 2026-06-28 09:00:00, 2026-06-28 11:00:00, test, 1, 2026-06-16 21:59:30, 2026-06-16 21:54:34, 2026-06-16 21:59:29, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 1, 4, 1, 2026-06-25 09:00:00, 2026-06-25 11:00:00, 电路实验课设计, 1, 2026-06-23 19:56:25, 2026-06-16 21:27:31, 2026-06-23 19:56:24, student01, 王同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 2, 5, 7, 2026-06-25 14:00:00, 2026-06-25 17:00:00, 嵌入式课程作业调试, 2, null, 2026-06-16 21:27:31, 2026-06-23 20:06:26, student02, 赵同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 3, 6, 10, 2026-06-26 09:00:00, 2026-06-26 12:00:00, 物联网项目开发, 1, null, 2026-06-16 21:27:31, 2026-06-23 16:40:21, student03, 刘同学, 树莓派, EQ-2024-010, 物联网创新实验室
+<==        Row: 4, 4, 4, 2026-06-24 14:00:00, 2026-06-24 17:00:00, 深度学习模型训练, 1, 2026-06-23 19:56:28, 2026-06-16 21:27:31, 2026-06-23 19:56:27, student01, 王同学, 高性能工作站, EQ-2024-004, 计算机网络实验室
+<==        Row: 5, 5, 5, 2026-06-24 09:00:00, 2026-06-24 12:00:00, 网络实验, 1, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 交换机, EQ-2024-005, 计算机网络实验室
+<==        Row: 6, 6, 1, 2026-06-16 09:00:00, 2026-06-16 11:00:00, 示波器使用练习, 3, 2026-06-16 09:05:00, 2026-06-16 21:27:31, 2026-06-16 21:42:45, student03, 刘同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 7, 4, 2, 2026-06-10 09:00:00, 2026-06-10 11:00:00, 信号发生器实验, 3, 2026-06-10 09:02:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 8, 5, 8, 2026-06-11 14:00:00, 2026-06-11 17:00:00, FPGA开发板调试, 3, 2026-06-11 14:05:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 9, 6, 9, 2026-06-12 09:00:00, 2026-06-12 12:00:00, 传感器数据采集, 3, 2026-06-12 09:10:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student03, 刘同学, 传感器套件, EQ-2024-009, 物联网创新实验室
+<==        Row: 10, 4, 6, 2026-06-13 14:00:00, 2026-06-13 17:00:00, 路由器配置实验, 2, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 路由器, EQ-2024-006, 计算机网络实验室
+<==        Row: 11, 5, 3, 2026-06-14 09:00:00, 2026-06-14 11:00:00, 电源测试, 4, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 直流稳压电源, EQ-2024-003, 电子电路实验室
+<==      Total: 17
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@bca9690]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@b1c75bf] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2021318706 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.room_name, r.location, r.capacity, r.manager_id, r.status, r.create_time, r.update_time, u.real_name AS manager_name FROM lab_room r LEFT JOIN sys_user u ON r.manager_id = u.id ORDER BY r.id
+==> Parameters: 
+<==    Columns: id, room_name, location, capacity, manager_id, status, create_time, update_time, manager_name
+<==        Row: 1, 电子电路实验室, 理工楼A栋301, 40, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 2, 计算机网络实验室, 理工楼A栋302, 50, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 3, 嵌入式系统实验室, 理工楼B栋201, 35, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 4, 物联网创新实验室, 理工楼B栋202, 30, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 5, Test Lab, Test Location, 20, null, 1, 2026-06-16 21:56:28, 2026-06-16 21:56:28, null
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@b1c75bf]
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/equipment-types.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/equipment-types.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/equipment-types.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/equipment-types.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/equipment-types.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/equipment-types.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/equipment-types.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/equipment-types.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/equipment-types.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/equipment-types.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/equipment-types.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+org.springframework.web.servlet.resource.NoResourceFoundException: No static resource api/equipment-types.
+	at org.springframework.web.servlet.resource.ResourceHttpRequestHandler.handleRequest(ResourceHttpRequestHandler.java:585)
+	at org.springframework.web.servlet.mvc.HttpRequestHandlerAdapter.handle(HttpRequestHandlerAdapter.java:52)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:206)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:175)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:150)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1736)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1570)
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@411be90f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2073819669 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time, u.username, u.real_name, e.equip_name, e.equip_no, rm.room_name FROM equip_reservation r LEFT JOIN sys_user u ON r.user_id = u.id LEFT JOIN lab_equipment e ON r.equip_id = e.id LEFT JOIN lab_room rm ON e.room_id = rm.id ORDER BY r.create_time DESC
+==> Parameters: 
+<==    Columns: id, user_id, equip_id, start_time, end_time, purpose, status, checkin_time, create_time, update_time, username, real_name, equip_name, equip_no, room_name
+<==        Row: 17, 1, 8, 2026-07-05 09:00:00, 2026-07-05 11:00:00, real test, 1, 2026-06-23 20:06:31, 2026-06-16 23:33:32, 2026-06-23 20:06:31, admin, 系统管理员, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 15, 4, 7, 2026-07-01 09:00:00, 2026-07-01 11:00:00, test1, 1, 2026-06-23 19:56:23, 2026-06-16 23:00:11, 2026-06-23 19:56:22, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 16, 4, 7, 2026-07-01 11:00:00, 2026-07-01 13:00:00, no conflict, 2, null, 2026-06-16 23:00:11, 2026-06-16 23:34:13, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 13, 4, 7, 2026-06-30 14:00:00, 2026-06-30 16:00:00, test reservation, 2, null, 2026-06-16 21:57:42, 2026-06-16 21:59:30, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 14, 4, 7, 2026-06-30 18:00:00, 2026-06-30 20:00:00, valid reservation, 2, null, 2026-06-16 21:57:42, 2026-06-23 19:56:26, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 12, 4, 2, 2026-06-28 09:00:00, 2026-06-28 11:00:00, test, 1, 2026-06-16 21:59:30, 2026-06-16 21:54:34, 2026-06-16 21:59:29, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 1, 4, 1, 2026-06-25 09:00:00, 2026-06-25 11:00:00, 电路实验课设计, 1, 2026-06-23 19:56:25, 2026-06-16 21:27:31, 2026-06-23 19:56:24, student01, 王同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 2, 5, 7, 2026-06-25 14:00:00, 2026-06-25 17:00:00, 嵌入式课程作业调试, 2, null, 2026-06-16 21:27:31, 2026-06-23 20:06:26, student02, 赵同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 3, 6, 10, 2026-06-26 09:00:00, 2026-06-26 12:00:00, 物联网项目开发, 1, null, 2026-06-16 21:27:31, 2026-06-23 16:40:21, student03, 刘同学, 树莓派, EQ-2024-010, 物联网创新实验室
+<==        Row: 4, 4, 4, 2026-06-24 14:00:00, 2026-06-24 17:00:00, 深度学习模型训练, 1, 2026-06-23 19:56:28, 2026-06-16 21:27:31, 2026-06-23 19:56:27, student01, 王同学, 高性能工作站, EQ-2024-004, 计算机网络实验室
+<==        Row: 5, 5, 5, 2026-06-24 09:00:00, 2026-06-24 12:00:00, 网络实验, 1, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 交换机, EQ-2024-005, 计算机网络实验室
+<==        Row: 6, 6, 1, 2026-06-16 09:00:00, 2026-06-16 11:00:00, 示波器使用练习, 3, 2026-06-16 09:05:00, 2026-06-16 21:27:31, 2026-06-16 21:42:45, student03, 刘同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 7, 4, 2, 2026-06-10 09:00:00, 2026-06-10 11:00:00, 信号发生器实验, 3, 2026-06-10 09:02:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 8, 5, 8, 2026-06-11 14:00:00, 2026-06-11 17:00:00, FPGA开发板调试, 3, 2026-06-11 14:05:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 9, 6, 9, 2026-06-12 09:00:00, 2026-06-12 12:00:00, 传感器数据采集, 3, 2026-06-12 09:10:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student03, 刘同学, 传感器套件, EQ-2024-009, 物联网创新实验室
+<==        Row: 10, 4, 6, 2026-06-13 14:00:00, 2026-06-13 17:00:00, 路由器配置实验, 2, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 路由器, EQ-2024-006, 计算机网络实验室
+<==        Row: 11, 5, 3, 2026-06-14 09:00:00, 2026-06-14 11:00:00, 电源测试, 4, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 直流稳压电源, EQ-2024-003, 电子电路实验室
+<==      Total: 17
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@411be90f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5483c7f5] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@806215039 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time, u.username, u.real_name, e.equip_name, e.equip_no, rm.room_name FROM equip_reservation r LEFT JOIN sys_user u ON r.user_id = u.id LEFT JOIN lab_equipment e ON r.equip_id = e.id LEFT JOIN lab_room rm ON e.room_id = rm.id ORDER BY r.create_time DESC
+==> Parameters: 
+<==    Columns: id, user_id, equip_id, start_time, end_time, purpose, status, checkin_time, create_time, update_time, username, real_name, equip_name, equip_no, room_name
+<==        Row: 17, 1, 8, 2026-07-05 09:00:00, 2026-07-05 11:00:00, real test, 1, 2026-06-23 20:06:31, 2026-06-16 23:33:32, 2026-06-23 20:06:31, admin, 系统管理员, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 15, 4, 7, 2026-07-01 09:00:00, 2026-07-01 11:00:00, test1, 1, 2026-06-23 19:56:23, 2026-06-16 23:00:11, 2026-06-23 19:56:22, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 16, 4, 7, 2026-07-01 11:00:00, 2026-07-01 13:00:00, no conflict, 2, null, 2026-06-16 23:00:11, 2026-06-16 23:34:13, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 13, 4, 7, 2026-06-30 14:00:00, 2026-06-30 16:00:00, test reservation, 2, null, 2026-06-16 21:57:42, 2026-06-16 21:59:30, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 14, 4, 7, 2026-06-30 18:00:00, 2026-06-30 20:00:00, valid reservation, 2, null, 2026-06-16 21:57:42, 2026-06-23 19:56:26, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 12, 4, 2, 2026-06-28 09:00:00, 2026-06-28 11:00:00, test, 1, 2026-06-16 21:59:30, 2026-06-16 21:54:34, 2026-06-16 21:59:29, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 1, 4, 1, 2026-06-25 09:00:00, 2026-06-25 11:00:00, 电路实验课设计, 1, 2026-06-23 19:56:25, 2026-06-16 21:27:31, 2026-06-23 19:56:24, student01, 王同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 2, 5, 7, 2026-06-25 14:00:00, 2026-06-25 17:00:00, 嵌入式课程作业调试, 2, null, 2026-06-16 21:27:31, 2026-06-23 20:06:26, student02, 赵同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 3, 6, 10, 2026-06-26 09:00:00, 2026-06-26 12:00:00, 物联网项目开发, 1, null, 2026-06-16 21:27:31, 2026-06-23 16:40:21, student03, 刘同学, 树莓派, EQ-2024-010, 物联网创新实验室
+<==        Row: 4, 4, 4, 2026-06-24 14:00:00, 2026-06-24 17:00:00, 深度学习模型训练, 1, 2026-06-23 19:56:28, 2026-06-16 21:27:31, 2026-06-23 19:56:27, student01, 王同学, 高性能工作站, EQ-2024-004, 计算机网络实验室
+<==        Row: 5, 5, 5, 2026-06-24 09:00:00, 2026-06-24 12:00:00, 网络实验, 1, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 交换机, EQ-2024-005, 计算机网络实验室
+<==        Row: 6, 6, 1, 2026-06-16 09:00:00, 2026-06-16 11:00:00, 示波器使用练习, 3, 2026-06-16 09:05:00, 2026-06-16 21:27:31, 2026-06-16 21:42:45, student03, 刘同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 7, 4, 2, 2026-06-10 09:00:00, 2026-06-10 11:00:00, 信号发生器实验, 3, 2026-06-10 09:02:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 8, 5, 8, 2026-06-11 14:00:00, 2026-06-11 17:00:00, FPGA开发板调试, 3, 2026-06-11 14:05:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 9, 6, 9, 2026-06-12 09:00:00, 2026-06-12 12:00:00, 传感器数据采集, 3, 2026-06-12 09:10:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student03, 刘同学, 传感器套件, EQ-2024-009, 物联网创新实验室
+<==        Row: 10, 4, 6, 2026-06-13 14:00:00, 2026-06-13 17:00:00, 路由器配置实验, 2, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 路由器, EQ-2024-006, 计算机网络实验室
+<==        Row: 11, 5, 3, 2026-06-14 09:00:00, 2026-06-14 11:00:00, 电源测试, 4, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 直流稳压电源, EQ-2024-003, 电子电路实验室
+<==      Total: 17
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5483c7f5]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@70387292] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@784465902 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.room_name, r.location, r.capacity, r.manager_id, r.status, r.create_time, r.update_time, u.real_name AS manager_name FROM lab_room r LEFT JOIN sys_user u ON r.manager_id = u.id ORDER BY r.id
+==> Parameters: 
+<==    Columns: id, room_name, location, capacity, manager_id, status, create_time, update_time, manager_name
+<==        Row: 1, 电子电路实验室, 理工楼A栋301, 40, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 2, 计算机网络实验室, 理工楼A栋302, 50, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 3, 嵌入式系统实验室, 理工楼B栋201, 35, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 4, 物联网创新实验室, 理工楼B栋202, 30, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 5, Test Lab, Test Location, 20, null, 1, 2026-06-16 21:56:28, 2026-06-16 21:56:28, null
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@70387292]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2accb59] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@612893508 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time, u.username, u.real_name, e.equip_name, e.equip_no, rm.room_name FROM equip_reservation r LEFT JOIN sys_user u ON r.user_id = u.id LEFT JOIN lab_equipment e ON r.equip_id = e.id LEFT JOIN lab_room rm ON e.room_id = rm.id ORDER BY r.create_time DESC
+==> Parameters: 
+<==    Columns: id, user_id, equip_id, start_time, end_time, purpose, status, checkin_time, create_time, update_time, username, real_name, equip_name, equip_no, room_name
+<==        Row: 17, 1, 8, 2026-07-05 09:00:00, 2026-07-05 11:00:00, real test, 1, 2026-06-23 20:06:31, 2026-06-16 23:33:32, 2026-06-23 20:06:31, admin, 系统管理员, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 15, 4, 7, 2026-07-01 09:00:00, 2026-07-01 11:00:00, test1, 1, 2026-06-23 19:56:23, 2026-06-16 23:00:11, 2026-06-23 19:56:22, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 16, 4, 7, 2026-07-01 11:00:00, 2026-07-01 13:00:00, no conflict, 2, null, 2026-06-16 23:00:11, 2026-06-16 23:34:13, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 13, 4, 7, 2026-06-30 14:00:00, 2026-06-30 16:00:00, test reservation, 2, null, 2026-06-16 21:57:42, 2026-06-16 21:59:30, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 14, 4, 7, 2026-06-30 18:00:00, 2026-06-30 20:00:00, valid reservation, 2, null, 2026-06-16 21:57:42, 2026-06-23 19:56:26, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 12, 4, 2, 2026-06-28 09:00:00, 2026-06-28 11:00:00, test, 1, 2026-06-16 21:59:30, 2026-06-16 21:54:34, 2026-06-16 21:59:29, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 1, 4, 1, 2026-06-25 09:00:00, 2026-06-25 11:00:00, 电路实验课设计, 1, 2026-06-23 19:56:25, 2026-06-16 21:27:31, 2026-06-23 19:56:24, student01, 王同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 2, 5, 7, 2026-06-25 14:00:00, 2026-06-25 17:00:00, 嵌入式课程作业调试, 2, null, 2026-06-16 21:27:31, 2026-06-23 20:06:26, student02, 赵同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 3, 6, 10, 2026-06-26 09:00:00, 2026-06-26 12:00:00, 物联网项目开发, 1, null, 2026-06-16 21:27:31, 2026-06-23 16:40:21, student03, 刘同学, 树莓派, EQ-2024-010, 物联网创新实验室
+<==        Row: 4, 4, 4, 2026-06-24 14:00:00, 2026-06-24 17:00:00, 深度学习模型训练, 1, 2026-06-23 19:56:28, 2026-06-16 21:27:31, 2026-06-23 19:56:27, student01, 王同学, 高性能工作站, EQ-2024-004, 计算机网络实验室
+<==        Row: 5, 5, 5, 2026-06-24 09:00:00, 2026-06-24 12:00:00, 网络实验, 1, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 交换机, EQ-2024-005, 计算机网络实验室
+<==        Row: 6, 6, 1, 2026-06-16 09:00:00, 2026-06-16 11:00:00, 示波器使用练习, 3, 2026-06-16 09:05:00, 2026-06-16 21:27:31, 2026-06-16 21:42:45, student03, 刘同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 7, 4, 2, 2026-06-10 09:00:00, 2026-06-10 11:00:00, 信号发生器实验, 3, 2026-06-10 09:02:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 8, 5, 8, 2026-06-11 14:00:00, 2026-06-11 17:00:00, FPGA开发板调试, 3, 2026-06-11 14:05:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 9, 6, 9, 2026-06-12 09:00:00, 2026-06-12 12:00:00, 传感器数据采集, 3, 2026-06-12 09:10:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student03, 刘同学, 传感器套件, EQ-2024-009, 物联网创新实验室
+<==        Row: 10, 4, 6, 2026-06-13 14:00:00, 2026-06-13 17:00:00, 路由器配置实验, 2, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 路由器, EQ-2024-006, 计算机网络实验室
+<==        Row: 11, 5, 3, 2026-06-14 09:00:00, 2026-06-14 11:00:00, 电源测试, 4, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 直流稳压电源, EQ-2024-003, 电子电路实验室
+<==      Total: 17
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2accb59]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@206fdd66] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1845098577 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time, e.equip_name, e.equip_no, rm.room_name FROM equip_reservation r LEFT JOIN lab_equipment e ON r.equip_id = e.id LEFT JOIN lab_room rm ON e.room_id = rm.id WHERE r.user_id = ? ORDER BY r.create_time DESC
+==> Parameters: 1(Long)
+<==    Columns: id, user_id, equip_id, start_time, end_time, purpose, status, checkin_time, create_time, update_time, equip_name, equip_no, room_name
+<==        Row: 17, 1, 8, 2026-07-05 09:00:00, 2026-07-05 11:00:00, real test, 1, 2026-06-23 20:06:31, 2026-06-16 23:33:32, 2026-06-23 20:06:31, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@206fdd66]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@724add6f] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1058265777 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT e.id, e.room_id, e.equip_name, e.equip_no, e.base_no, e.instance_no, e.brand, e.model, e.status, e.create_time, e.update_time, r.room_name, r.location FROM lab_equipment e LEFT JOIN lab_room r ON e.room_id = r.id WHERE e.status = ? ORDER BY e.base_no, e.instance_no
+==> Parameters: 0(Integer)
+<==    Columns: id, room_id, equip_name, equip_no, base_no, instance_no, brand, model, status, create_time, update_time, room_name, location
+<==        Row: 4, 2, 高性能工作站, EQ-2024-004, EQ-2024-004, 1, 戴尔, Precision 5820, 0, 2026-06-16 21:27:31, 2026-06-23 19:57:04, 计算机网络实验室, 理工楼A栋302
+<==        Row: 5, 2, 交换机, EQ-2024-005, EQ-2024-005, 1, 华为, S5720-52X, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 计算机网络实验室, 理工楼A栋302
+<==        Row: 6, 2, 路由器, EQ-2024-006, EQ-2024-006, 1, 华为, AR2240, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 计算机网络实验室, 理工楼A栋302
+<==        Row: 7, 3, ARM开发板, EQ-2024-007, EQ-2024-007, 1, 正点原子, STM32F407, 0, 2026-06-16 21:27:31, 2026-06-23 19:57:18, 嵌入式系统实验室, 理工楼B栋201
+<==        Row: 9, 4, 传感器套件, EQ-2024-009, EQ-2024-009, 1, 自制, IoT-Kit-V3, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 物联网创新实验室, 理工楼B栋202
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@724add6f]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@ba7cf36] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1007208912 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time, u.username, u.real_name, e.equip_name, e.equip_no, rm.room_name FROM equip_reservation r LEFT JOIN sys_user u ON r.user_id = u.id LEFT JOIN lab_equipment e ON r.equip_id = e.id LEFT JOIN lab_room rm ON e.room_id = rm.id ORDER BY r.create_time DESC
+==> Parameters: 
+<==    Columns: id, user_id, equip_id, start_time, end_time, purpose, status, checkin_time, create_time, update_time, username, real_name, equip_name, equip_no, room_name
+<==        Row: 17, 1, 8, 2026-07-05 09:00:00, 2026-07-05 11:00:00, real test, 1, 2026-06-23 20:06:31, 2026-06-16 23:33:32, 2026-06-23 20:06:31, admin, 系统管理员, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 15, 4, 7, 2026-07-01 09:00:00, 2026-07-01 11:00:00, test1, 1, 2026-06-23 19:56:23, 2026-06-16 23:00:11, 2026-06-23 19:56:22, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 16, 4, 7, 2026-07-01 11:00:00, 2026-07-01 13:00:00, no conflict, 2, null, 2026-06-16 23:00:11, 2026-06-16 23:34:13, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 13, 4, 7, 2026-06-30 14:00:00, 2026-06-30 16:00:00, test reservation, 2, null, 2026-06-16 21:57:42, 2026-06-16 21:59:30, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 14, 4, 7, 2026-06-30 18:00:00, 2026-06-30 20:00:00, valid reservation, 2, null, 2026-06-16 21:57:42, 2026-06-23 19:56:26, student01, 王同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 12, 4, 2, 2026-06-28 09:00:00, 2026-06-28 11:00:00, test, 1, 2026-06-16 21:59:30, 2026-06-16 21:54:34, 2026-06-16 21:59:29, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 1, 4, 1, 2026-06-25 09:00:00, 2026-06-25 11:00:00, 电路实验课设计, 1, 2026-06-23 19:56:25, 2026-06-16 21:27:31, 2026-06-23 19:56:24, student01, 王同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 2, 5, 7, 2026-06-25 14:00:00, 2026-06-25 17:00:00, 嵌入式课程作业调试, 2, null, 2026-06-16 21:27:31, 2026-06-23 20:06:26, student02, 赵同学, ARM开发板, EQ-2024-007, 嵌入式系统实验室
+<==        Row: 3, 6, 10, 2026-06-26 09:00:00, 2026-06-26 12:00:00, 物联网项目开发, 1, null, 2026-06-16 21:27:31, 2026-06-23 16:40:21, student03, 刘同学, 树莓派, EQ-2024-010, 物联网创新实验室
+<==        Row: 4, 4, 4, 2026-06-24 14:00:00, 2026-06-24 17:00:00, 深度学习模型训练, 1, 2026-06-23 19:56:28, 2026-06-16 21:27:31, 2026-06-23 19:56:27, student01, 王同学, 高性能工作站, EQ-2024-004, 计算机网络实验室
+<==        Row: 5, 5, 5, 2026-06-24 09:00:00, 2026-06-24 12:00:00, 网络实验, 1, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 交换机, EQ-2024-005, 计算机网络实验室
+<==        Row: 6, 6, 1, 2026-06-16 09:00:00, 2026-06-16 11:00:00, 示波器使用练习, 3, 2026-06-16 09:05:00, 2026-06-16 21:27:31, 2026-06-16 21:42:45, student03, 刘同学, 数字示波器, EQ-2024-001, 电子电路实验室
+<==        Row: 7, 4, 2, 2026-06-10 09:00:00, 2026-06-10 11:00:00, 信号发生器实验, 3, 2026-06-10 09:02:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 函数信号发生器, EQ-2024-002, 电子电路实验室
+<==        Row: 8, 5, 8, 2026-06-11 14:00:00, 2026-06-11 17:00:00, FPGA开发板调试, 3, 2026-06-11 14:05:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==        Row: 9, 6, 9, 2026-06-12 09:00:00, 2026-06-12 12:00:00, 传感器数据采集, 3, 2026-06-12 09:10:00, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student03, 刘同学, 传感器套件, EQ-2024-009, 物联网创新实验室
+<==        Row: 10, 4, 6, 2026-06-13 14:00:00, 2026-06-13 17:00:00, 路由器配置实验, 2, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student01, 王同学, 路由器, EQ-2024-006, 计算机网络实验室
+<==        Row: 11, 5, 3, 2026-06-14 09:00:00, 2026-06-14 11:00:00, 电源测试, 4, null, 2026-06-16 21:27:31, 2026-06-16 21:27:31, student02, 赵同学, 直流稳压电源, EQ-2024-003, 电子电路实验室
+<==      Total: 17
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@ba7cf36]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@38d49a62] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@191394731 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT m.id, m.equip_id, m.reporter_id, m.report_time, m.issue_desc, m.repair_desc, m.status, m.create_time, m.update_time, e.equip_name, e.equip_no, rm.room_name, u.real_name AS reporter_name FROM equip_maintenance m LEFT JOIN lab_equipment e ON m.equip_id = e.id LEFT JOIN lab_room rm ON e.room_id = rm.id LEFT JOIN sys_user u ON m.reporter_id = u.id ORDER BY m.create_time DESC
+==> Parameters: 
+<==    Columns: id, equip_id, reporter_id, report_time, issue_desc, repair_desc, status, create_time, update_time, equip_name, equip_no, room_name, reporter_name
+<==        Row: 11, 4, 2, 2026-06-23 16:41:02, 123, null, 0, 2026-06-23 16:41:02, 2026-06-23 16:41:02, 高性能工作站, EQ-2024-004, 计算机网络实验室, 张教授
+<==        Row: 10, 2, 2, 2026-06-23 16:40:32, 123, null, 0, 2026-06-23 16:40:32, 2026-06-23 16:40:32, 函数信号发生器, EQ-2024-002, 电子电路实验室, 张教授
+<==        Row: 9, 3, 1, 2026-06-16 23:34:13, test linkage, null, 0, 2026-06-16 23:34:13, 2026-06-16 23:34:13, 直流稳压电源, EQ-2024-003, 电子电路实验室, 系统管理员
+<==        Row: 8, 1, 1, 2026-06-16 23:01:10, test maintenance, fixed, 2, 2026-06-16 23:01:10, 2026-06-16 23:01:10, 数字示波器, EQ-2024-001, 电子电路实验室, 系统管理员
+<==        Row: 7, 1, 4, 2026-06-16 21:58:50, test issue report, null, 0, 2026-06-16 21:58:50, 2026-06-16 21:58:50, 数字示波器, EQ-2024-001, 电子电路实验室, 王同学
+<==        Row: 6, 3, 4, 2026-06-16 21:52:14, 让rEFW, fixed, 2, 2026-06-16 21:52:14, 2026-06-16 21:58:51, 直流稳压电源, EQ-2024-003, 电子电路实验室, 王同学
+<==        Row: 1, 3, 4, 2026-06-15 10:30:00, 电源输出电压不稳定，波动超过±0.5V, 12313, 1, 2026-06-16 21:27:31, 2026-06-23 19:57:22, 直流稳压电源, EQ-2024-003, 电子电路实验室, 王同学
+<==        Row: 2, 6, 5, 2026-06-16 09:00:00, 路由器无法正常启动，指示灯异常, null, 0, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 路由器, EQ-2024-006, 计算机网络实验室, 赵同学
+<==        Row: 3, 7, 6, 2026-06-14 14:00:00, ARM开发板USB接口松动，无法连接电脑, , 2, 2026-06-16 21:27:31, 2026-06-23 19:57:18, ARM开发板, EQ-2024-007, 嵌入式系统实验室, 刘同学
+<==        Row: 4, 8, 5, 2026-06-10 14:00:00, FPGA下载器无法识别，JTAG连接失败, 更换下载线缆后恢复正常, 2, 2026-06-16 21:27:31, 2026-06-16 21:27:31, FPGA开发板, EQ-2024-008, 嵌入式系统实验室, 赵同学
+<==        Row: 5, 4, 4, 2026-06-08 10:00:00, 工作站运行缓慢，频繁卡顿, 清理灰尘并增加内存后恢复正常, 2, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 高性能工作站, EQ-2024-004, 计算机网络实验室, 王同学
+<==      Total: 11
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@38d49a62]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@74b1084c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1271485423 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT e.id, e.room_id, e.equip_name, e.equip_no, e.base_no, e.instance_no, e.brand, e.model, e.status, e.create_time, e.update_time, r.room_name, r.location FROM lab_equipment e LEFT JOIN lab_room r ON e.room_id = r.id ORDER BY e.base_no, e.instance_no
+==> Parameters: 
+<==    Columns: id, room_id, equip_name, equip_no, base_no, instance_no, brand, model, status, create_time, update_time, room_name, location
+<==        Row: 1, 1, 数字示波器, EQ-2024-001, EQ-2024-001, 1, 泰克, TBS1104, 1, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 电子电路实验室, 理工楼A栋301
+<==        Row: 2, 1, 函数信号发生器, EQ-2024-002, EQ-2024-002, 1, 鼎阳, SDG1032X, 2, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 电子电路实验室, 理工楼A栋301
+<==        Row: 3, 1, 直流稳压电源, EQ-2024-003, EQ-2024-003, 1, 固纬, GPD-3303S, 2, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 电子电路实验室, 理工楼A栋301
+<==        Row: 4, 2, 高性能工作站, EQ-2024-004, EQ-2024-004, 1, 戴尔, Precision 5820, 0, 2026-06-16 21:27:31, 2026-06-23 19:57:04, 计算机网络实验室, 理工楼A栋302
+<==        Row: 5, 2, 交换机, EQ-2024-005, EQ-2024-005, 1, 华为, S5720-52X, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 计算机网络实验室, 理工楼A栋302
+<==        Row: 6, 2, 路由器, EQ-2024-006, EQ-2024-006, 1, 华为, AR2240, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 计算机网络实验室, 理工楼A栋302
+<==        Row: 7, 3, ARM开发板, EQ-2024-007, EQ-2024-007, 1, 正点原子, STM32F407, 0, 2026-06-16 21:27:31, 2026-06-23 19:57:18, 嵌入式系统实验室, 理工楼B栋201
+<==        Row: 8, 3, FPGA开发板, EQ-2024-008, EQ-2024-008, 1, Xilinx, Artix-7, 1, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 嵌入式系统实验室, 理工楼B栋201
+<==        Row: 9, 4, 传感器套件, EQ-2024-009, EQ-2024-009, 1, 自制, IoT-Kit-V3, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 物联网创新实验室, 理工楼B栋202
+<==        Row: 10, 4, 树莓派, EQ-2024-010, EQ-2024-010, 1, Raspberry, 4B-8G, 1, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 物联网创新实验室, 理工楼B栋202
+<==        Row: 11, 1, Test Equip, EQ-TEST-001, EQ-TEST-001, 1, Test, T1, 2, 2026-06-16 21:56:53, 2026-06-23 16:44:43, 电子电路实验室, 理工楼A栋301
+<==      Total: 11
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@74b1084c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@573b319e] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@182198818 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT r.id AS room_id, r.room_name, COUNT(DISTINCT e.id) AS total_equipment, SUM(CASE WHEN e.status = 0 THEN 1 ELSE 0 END) AS available_count, SUM(CASE WHEN e.status = 1 THEN 1 ELSE 0 END) AS occupied_count, SUM(CASE WHEN e.status = 2 THEN 1 ELSE 0 END) AS repairing_count, SUM(CASE WHEN e.status = 3 THEN 1 ELSE 0 END) AS scrapped_count FROM lab_room r LEFT JOIN lab_equipment e ON r.id = e.room_id GROUP BY r.id, r.room_name ORDER BY r.id
+==> Parameters: 
+<==    Columns: room_id, room_name, total_equipment, available_count, occupied_count, repairing_count, scrapped_count
+<==        Row: 1, 电子电路实验室, 4, 0, 1, 3, 0
+<==        Row: 2, 计算机网络实验室, 3, 3, 0, 0, 0
+<==        Row: 3, 嵌入式系统实验室, 2, 1, 1, 0, 0
+<==        Row: 4, 物联网创新实验室, 2, 1, 1, 0, 0
+<==        Row: 5, Test Lab, 0, 0, 0, 0, 0
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@573b319e]
+Creating a new SqlSession
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4fb65bc9] was not registered for synchronization because synchronization is not active
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ab9deb3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1582745763 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+JDBC Connection [HikariProxyConnection@294556005 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT e.id AS equip_id, e.equip_name, e.equip_no, r.room_name, COUNT(res.id) AS reservation_count, COALESCE(SUM( TIMESTAMPDIFF(HOUR, res.start_time, res.end_time) ), 0) AS total_hours FROM lab_equipment e LEFT JOIN lab_room r ON e.room_id = r.id LEFT JOIN equip_reservation res ON e.id = res.equip_id AND res.status IN (1, 3) AND DATE_FORMAT(res.start_time, '%Y-%m') = ? GROUP BY e.id, e.equip_name, e.equip_no, r.room_name ORDER BY total_hours DESC
+==>  Preparing: SELECT r.id AS room_id, r.room_name, COUNT(DISTINCT e.id) AS equipment_count, COUNT(res.id) AS reservation_count, COALESCE(SUM( TIMESTAMPDIFF(HOUR, res.start_time, res.end_time) ), 0) AS total_hours FROM lab_room r LEFT JOIN lab_equipment e ON r.id = e.room_id LEFT JOIN equip_reservation res ON e.id = res.equip_id AND res.status IN (1, 3) AND DATE_FORMAT(res.start_time, '%Y-%m') = ? GROUP BY r.id, r.room_name ORDER BY total_hours DESC
+==> Parameters: 2026-06(String)
+==> Parameters: 2026-06(String)
+<==    Columns: equip_id, equip_name, equip_no, room_name, reservation_count, total_hours
+<==    Columns: room_id, room_name, equipment_count, reservation_count, total_hours
+<==        Row: 1, 电子电路实验室, 4, 4, 8
+<==        Row: 1, 数字示波器, EQ-2024-001, 电子电路实验室, 2, 4
+<==        Row: 2, 函数信号发生器, EQ-2024-002, 电子电路实验室, 2, 4
+<==        Row: 4, 高性能工作站, EQ-2024-004, 计算机网络实验室, 1, 3
+<==        Row: 5, 交换机, EQ-2024-005, 计算机网络实验室, 1, 3
+<==        Row: 8, FPGA开发板, EQ-2024-008, 嵌入式系统实验室, 1, 3
+<==        Row: 2, 计算机网络实验室, 3, 2, 6
+<==        Row: 4, 物联网创新实验室, 2, 2, 6
+<==        Row: 3, 嵌入式系统实验室, 2, 1, 3
+<==        Row: 5, Test Lab, 0, 0, 0
+<==        Row: 9, 传感器套件, EQ-2024-009, 物联网创新实验室, 1, 3
+<==      Total: 5
+<==        Row: 10, 树莓派, EQ-2024-010, 物联网创新实验室, 1, 3
+<==        Row: 3, 直流稳压电源, EQ-2024-003, 电子电路实验室, 0, 0
+<==        Row: 6, 路由器, EQ-2024-006, 计算机网络实验室, 0, 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4fb65bc9]
+<==        Row: 7, ARM开发板, EQ-2024-007, 嵌入式系统实验室, 0, 0
+<==        Row: 11, Test Equip, EQ-TEST-001, 电子电路实验室, 0, 0
+<==      Total: 11
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ab9deb3]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2fef95ad] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1378566321 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.room_name, r.location, r.capacity, r.manager_id, r.status, r.create_time, r.update_time, u.real_name AS manager_name FROM lab_room r LEFT JOIN sys_user u ON r.manager_id = u.id ORDER BY r.id
+==> Parameters: 
+<==    Columns: id, room_name, location, capacity, manager_id, status, create_time, update_time, manager_name
+<==        Row: 1, 电子电路实验室, 理工楼A栋301, 40, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 2, 计算机网络实验室, 理工楼A栋302, 50, 2, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 张教授
+<==        Row: 3, 嵌入式系统实验室, 理工楼B栋201, 35, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 4, 物联网创新实验室, 理工楼B栋202, 30, 3, 1, 2026-06-16 21:27:31, 2026-06-16 21:27:31, 李教授
+<==        Row: 5, Test Lab, Test Location, 20, null, 1, 2026-06-16 21:56:28, 2026-06-16 21:56:28, null
+<==      Total: 5
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2fef95ad]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27729aaf] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1237850610 wrapping com.mysql.cj.jdbc.ConnectionImpl@62dd0d9c] will not be managed by Spring
+==>  Preparing: SELECT e.id, e.room_id, e.equip_name, e.equip_no, e.base_no, e.instance_no, e.brand, e.model, e.status, e.create_time, e.update_time, r.room_name, r.location FROM lab_equipment e LEFT JOIN lab_room r ON e.room_id = r.id ORDER BY e.base_no, e.instance_no
+==> Parameters: 
+<==    Columns: id, room_id, equip_name, equip_no, base_no, instance_no, brand, model, status, create_time, update_time, room_name, location
+<==        Row: 1, 1, 数字示波器, EQ-2024-001, EQ-2024-001, 1, 泰克, TBS1104, 1, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 电子电路实验室, 理工楼A栋301
+<==        Row: 2, 1, 函数信号发生器, EQ-2024-002, EQ-2024-002, 1, 鼎阳, SDG1032X, 2, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 电子电路实验室, 理工楼A栋301
+<==        Row: 3, 1, 直流稳压电源, EQ-2024-003, EQ-2024-003, 1, 固纬, GPD-3303S, 2, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 电子电路实验室, 理工楼A栋301
+<==        Row: 4, 2, 高性能工作站, EQ-2024-004, EQ-2024-004, 1, 戴尔, Precision 5820, 0, 2026-06-16 21:27:31, 2026-06-23 19:57:04, 计算机网络实验室, 理工楼A栋302
+<==        Row: 5, 2, 交换机, EQ-2024-005, EQ-2024-005, 1, 华为, S5720-52X, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 计算机网络实验室, 理工楼A栋302
+<==        Row: 6, 2, 路由器, EQ-2024-006, EQ-2024-006, 1, 华为, AR2240, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 计算机网络实验室, 理工楼A栋302
+<==        Row: 7, 3, ARM开发板, EQ-2024-007, EQ-2024-007, 1, 正点原子, STM32F407, 0, 2026-06-16 21:27:31, 2026-06-23 19:57:18, 嵌入式系统实验室, 理工楼B栋201
+<==        Row: 8, 3, FPGA开发板, EQ-2024-008, EQ-2024-008, 1, Xilinx, Artix-7, 1, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 嵌入式系统实验室, 理工楼B栋201
+<==        Row: 9, 4, 传感器套件, EQ-2024-009, EQ-2024-009, 1, 自制, IoT-Kit-V3, 0, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 物联网创新实验室, 理工楼B栋202
+<==        Row: 10, 4, 树莓派, EQ-2024-010, EQ-2024-010, 1, Raspberry, 4B-8G, 1, 2026-06-16 21:27:31, 2026-06-23 16:44:43, 物联网创新实验室, 理工楼B栋202
+<==        Row: 11, 1, Test Equip, EQ-TEST-001, EQ-TEST-001, 1, Test, T1, 2, 2026-06-16 21:56:53, 2026-06-23 16:44:43, 电子电路实验室, 理工楼A栋301
+<==      Total: 11
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27729aaf]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47b3bf96] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@2091641395 wrapping com.mysql.cj.jdbc.ConnectionImpl@781f47bf] will not be managed by Spring
+==>  Preparing: SELECT r.id, r.user_id, r.equip_id, r.start_time, r.end_time, r.purpose, r.status, r.checkin_time, r.create_time, r.update_time, e.equip_name, e.equip_no, rm.room_name FROM equip_reservation r LEFT JOIN lab_equipment e ON r.equip_id = e.id LEFT JOIN lab_room rm ON e.room_id = rm.id WHERE r.user_id = ? ORDER BY r.create_time DESC
+==> Parameters: 1(Long)
+<==    Columns: id, user_id, equip_id, start_time, end_time, purpose, status, checkin_time, create_time, update_time, equip_name, equip_no, room_name
+<==        Row: 17, 1, 8, 2026-07-05 09:00:00, 2026-07-05 11:00:00, real test, 1, 2026-06-23 20:06:31, 2026-06-16 23:33:32, 2026-06-23 20:06:31, FPGA开发板, EQ-2024-008, 嵌入式系统实验室
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@47b3bf96]

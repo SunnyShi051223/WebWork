@@ -173,6 +173,8 @@ const handleTypeFormSubmit = async () => {
     loadEquipmentTypes()
   } catch (error) {
     console.error(error)
+    const errorMsg = error.response?.data?.msg || error.message || '操作失败'
+    ElMessage.error('错误: ' + errorMsg)
   }
 }
 
