@@ -1,6 +1,14 @@
 \# 🚀 Web应用开发大作业全局开发蓝图 (System Blueprint)
 
+  cd D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back
+    $env:JAVA_HOME = "D:\New Folder\JAVA"
+  .\mvnw.cmd spring-boot:run
 
+  2. 启动前端（新开一个终端）
+
+  cd D:\HuaweiMoveData\Users\32874\Desktop\WebWork\vue_front
+  npm install
+  npx vite --host 0.0.0.0 --port 5173
 
 \## 0. 角色与绝对红线 (CRITICAL CONSTRAINTS)
 

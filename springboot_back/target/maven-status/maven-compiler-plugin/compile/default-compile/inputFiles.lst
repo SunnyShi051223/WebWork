@@ -1,5 +1,6 @@
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\entity\SysUser.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\mapper\SysUserMapper.java
+D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\mapper\EquipmentTypeMapper.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\service\EquipMaintenanceService.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\config\SchedulingConfig.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\mapper\EquipMaintenanceMapper.java
@@ -26,6 +27,8 @@ D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\service\EquipReservationService.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\interceptor\JwtInterceptor.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\LabEquipmentApplication.java
+D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\service\EquipmentTypeService.java
+D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\entity\EquipmentType.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\common\Result.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\service\impl\LabEquipmentServiceImpl.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\mapper\LabRoomMapper.java
@@ -34,5 +37,6 @@ D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\service\AuthService.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\controller\AuthController.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\entity\LabEquipment.java
+D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\service\impl\EquipmentTypeServiceImpl.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\service\impl\AuthServiceImpl.java
 D:\HuaweiMoveData\Users\32874\Desktop\WebWork\springboot_back\src\main\java\com\lab\controller\EquipmentTypeController.java
